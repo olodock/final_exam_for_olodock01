@@ -34,7 +34,11 @@ class Parcel:
         ValueError: tracking_id and owner must be nonempty strings
         """
         # TODO: validate inputs; initialize _tracking_id, _owner, _collected.
-        if tracking_id.isspace() or owner.isspace():
+        if isinstance(tracking_id, int) or isinstance(owner, int) or tracking_id == None or owner == None:
+            raise ValueError
+
+
+        if tracking_id.isspace() or owner.isspace() or tracking_id == "" or owner == "":
             raise ValueError("tracking_id and owner must be nonempty strings")
         self._tracking_id = tracking_id.strip()
         self._owner = owner.strip()
